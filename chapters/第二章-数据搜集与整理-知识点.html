@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二章 数据搜集与整理 · 管理统计学</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+/* ===== 第一章 ===== */
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .right{background:#e8f5e9;border-left:4px solid #43a047;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+.dsp{padding:16px 18px 6px;border:0}
+.dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch2">← 管理统计学总目录</a></div>
+<div class="dsp">
+<h1>管理统计学 第二章《统计数据的搜集与整理》复盘</h1>
+<p class="small">基于讲义原题与课堂练习整理｜选择判断高频考点版</p>
+
+<div class="box">
+<h2>一、统计资料的收集与审核</h2>
+
+<h3>1. 原始资料 vs 次级资料</h3>
+<table>
+<tr><th>类型</th><th>含义</th><th>关键词</th></tr>
+<tr><td>原始资料（raw data）</td><td>为了研究某一问题，调查者自己或委托他人专门收集的资料</td><td>第一手、自己收集</td></tr>
+<tr><td>次级资料（secondary data）</td><td>以前就已被收集、整理过的统计资料</td><td>第二手、别人整理好</td></tr>
+</table>
+<div class="tip">研究中应<b>优先考虑收集次级资料</b>；使用次级资料要注意数据的含义、计算口径和方法，并注明来源。</div>
+
+<h3>2. 原始资料收集方法：试验 vs 统计调查</h3>
+<table>
+<tr><th>方法</th><th>含义</th><th>关键词</th></tr>
+<tr><td>试验方法</td><td>控制一种或多种因素保持不变，只记录所研究因素的变化</td><td>控制条件、观察反应</td></tr>
+<tr><td>统计调查</td><td>根据研究目的，采用一定方法，对客观存在的事实进行记录，取得实际统计资料</td><td>记录事实、取得资料</td></tr>
+</table>
+<div class="tip">统计调查原则：<b>观测，但有干扰</b>。目的：描述一个团体或一种状况。</div>
+
+<h3>3. 统计资料的审核</h3>
+<table>
+<tr><th>资料类型</th><th>审核内容</th><th>关键词</th></tr>
+<tr><td>原始资料审核</td><td>完整性审核、准确性审核</td><td>有无遗漏、填写是否齐全；是否真实、计算是否正确</td></tr>
+<tr><td>次级资料审核</td><td>适用性审核、时效性审核</td><td>来源口径是否合适；是否最新数据</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>二、统计调查的组织形式（重点）</h2>
+<table>
+<tr><th>组织形式</th><th>是否全面</th><th>是否经常</th><th>核心特点</th></tr>
+<tr><td>定期报告制度（全面统计报表）</td><td>全面</td><td>定期</td><td>自上而下统一布置、自下而上逐级提供；过去我国主要数据收集方式</td></tr>
+<tr><td>普查</td><td>全面</td><td>非经常性/一次性或周期性</td><td>特定目的专门组织；统一标准调查时间；规范化程度高；应用范围较窄</td></tr>
+<tr><td>重点调查</td><td>非全面</td><td>非经常性</td><td>只查<b>重点单位</b>：单位数量少、但所调查变量数值比重大；省人力物力；<span class="key">不能推断总体</span></td></tr>
+<tr><td>抽样调查</td><td>非全面</td><td>—</td><td>抽一部分单位调查；经济性、时效性强、适应面广、准确性高；分概率抽样和非概率抽样</td></tr>
+</table>
+
+<div class="tip">
+<b>重点单位 vs 典型单位：</b><br>
+重点单位 = 数量少、比重大、在总体中<b>举足轻重</b>的单位；<br>
+典型单位 = 有典型意义或<b>代表性</b>的单位（典型调查/主观抽样）。
+</div>
+
+<div class="wrong">
+<b>易错：</b>重点调查<b>不能对总体进行推断</b>；有些总体不存在重点单位，就不能做重点调查。
+</div>
+</div>
+
+<div class="box">
+<h2>三、抽样形式</h2>
+
+<h3>1. 非概率抽样（主观抽取，不能推断总体）</h3>
+<table>
+<tr><th>方法</th><th>核心做法</th><th>关键词</th></tr>
+<tr><td>方便抽样</td><td>调查员依据方便原则自行确定入样单位</td><td>街头拦截、成本低、样本有偏</td></tr>
+<tr><td>主观抽样（判断抽样/典型调查）</td><td>根据个人主观意识选择有代表性个体</td><td>代表性取决于调查者对总体的了解</td></tr>
+<tr><td>配额抽样</td><td>先分层/分类，再按比例主观选取个体</td><td>样本结构与总体结构类似</td></tr>
+<tr><td>滚雪球抽样</td><td>通过初始被调查者推荐下一个被调查者</td><td>低发生率或少见总体</td></tr>
+<tr><td>自愿样本</td><td>被调查者自愿参加</td><td>与随机性无关、样本有偏、不能推断总体</td></tr>
+</table>
+
+<div class="wrong">
+<b>易错：</b>街头拦截式访问属于<b>非概率抽样中的方便抽样</b>，不是整群抽样，不能推断总体。
+</div>
+
+<h3>2. 概率抽样（按随机原则，可推断总体）</h3>
+<table>
+<tr><th>方法</th><th>核心做法</th><th>优缺点/适用</th></tr>
+<tr><td>简单随机抽样</td><td>每个个体被抽中机会相等</td><td>简单直观；总体很大时难构造抽样框</td></tr>
+<tr><td>等距抽样（系统抽样）</td><td>按某一标志排队，随机确定起点，按相等距离抽取</td><td>操作简便；常用于流水线产品、车流量等</td></tr>
+<tr><td>分层抽样</td><td>先按标志分成若干层，再从每层随机抽</td><td>样本结构与总体相近，精度高；可对总体和各层估计</td></tr>
+<tr><td>整群抽样</td><td>先随机抽群，对抽中群内所有个体都调查</td><td>只需群的抽样框，地点集中省费用；估计精度较差</td></tr>
+<tr><td>多阶段抽样</td><td>先抽群，再从选中群中抽单位，段数增多</td><td>大规模调查常用；样本相对集中、节约费用</td></tr>
+</table>
+
+<div class="tip">
+<b>抽样方法快速判断口诀：</b><br>
+先分层再各层随机抽 → 分层抽样；<br>
+每隔固定时间/距离抽 → 系统/等距抽样；<br>
+抽中一个群就全查 → 整群抽样；<br>
+先抽地区再抽街道再抽户 → 多阶段抽样；<br>
+街头随便拦人 → 方便抽样（非概率）。
+</div>
+</div>
+
+<div class="box">
+<h2>四、统计调查方法</h2>
+<table>
+<tr><th>方法</th><th>含义</th><th>关键词</th></tr>
+<tr><td>观察法</td><td>调查人员边观察边记录，不强行介入</td><td>现场观察、被调查者不察觉</td></tr>
+<tr><td>自填法</td><td>调查者与被调查者无直接语言交流，靠问卷传递</td><td>邮寄、网络、专门场所分发</td></tr>
+<tr><td>访问法</td><td>调查人员直接询问并记录</td><td>面对面、电话、网络访谈</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>五、调查方案的设计</h2>
+
+<h3>1. 调查方案主要内容</h3>
+<ul>
+<li><b>调查目的</b>：回答“为什么调查”。</li>
+<li><b>调查对象</b>：调查研究的总体或调查范围，回答“向谁调查”。</li>
+<li><b>调查单位</b>：需要对之进行调查的单位，可以是全部单位，也可以是一部分单位。</li>
+<li><b>调查项目</b>：调查的具体内容，通常表现为表格或问卷，回答“调查什么”。</li>
+<li><b>其他</b>：调查方法、调查时间、调查期限、组织与实施细则。</li>
+</ul>
+
+<div class="tip">
+<b>调查时间 vs 调查期限：</b><br>
+调查时间 = 资料本身所属的时间；<br>
+调查期限 = 调查工作的起止时间。
+</div>
+
+<h3>2. 调查问卷的结构</h3>
+<table>
+<tr><th>部分</th><th>内容/作用</th></tr>
+<tr><td>开头部分</td><td>问候语、填写说明、问卷编号</td></tr>
+<tr><td>甄别部分（过滤）</td><td>筛选掉不需要的被调查者，确保被调查者合格</td></tr>
+<tr><td>主体部分</td><td>问卷核心内容，包括全部问题和答案</td></tr>
+<tr><td>背景部分</td><td>被调查者背景资料，用于分类比较分析</td></tr>
+</table>
+
+<h3>3. 提问项目设计原则</h3>
+<ul>
+<li>内容尽可能短；用词确切、通俗，可按 <b>6W</b> 推敲：Who、Where、When、Why、What、How。</li>
+<li>一项提问只包含一项内容。</li>
+<li>避免诱导性提问、否定形式提问、敏感性问题。</li>
+</ul>
+
+<h3>4. 回答项目设计</h3>
+<table>
+<tr><th>类型</th><th>特点</th></tr>
+<tr><td>开放性问题（自由回答型）</td><td>不给具体答案，被调查者自由回答；灵活、信息深；整理困难</td></tr>
+<tr><td>封闭性问题（选择回答型）</td><td>事先设计答案供选择；答案标准化、便于整理；答案要<b>穷尽和互斥</b></td></tr>
+</table>
+<p>封闭性问题回答方法：两项选择法、多项选择法、顺序选择法、评定尺度法、双向列联法。</p>
+
+<h3>5. 问题顺序设计</h3>
+<ul>
+<li>安排有逻辑性；先易后难。</li>
+<li>能引起兴趣的问题放前面；开放性问题放后面。</li>
+<li>版面合理、主体突出、不编排过密、留出空间。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>六、调查中的偏差</h2>
+<p>调查偏差分两类：<b>抽样误差</b>和<b>非抽样误差</b>。</p>
+<p>非抽样误差来源：</p>
+<ul>
+<li><b>涵盖误差</b>：抽样框或样本涵盖不全、过度涵盖、重复、错误分类。</li>
+<li><b>计量误差</b>：记录与真值不同，如误解、收集方式不同、测量工具问题。</li>
+<li><b>处理误差</b>：数据编码、录入、审核、插补等步骤出错。</li>
+<li><b>无反应误差</b>：部分单位调查结果空缺。</li>
+</ul>
+
+<div class="tip">
+<b>例2-1《文学文摘》预测失败原因：</b><br>
+1. 样本选取不是随机的（从电话号码簿、俱乐部会员名册选，偏向有钱人）；<br>
+2. 1000万问卷回收240万，760万无反应，产生<b>无反应偏差</b>。
+</div>
+
+<p>处理无反应问题的常用方法：多次调查、对结果估算、在无回答者中抽随机子样本、波利兹方案、对无回答者替代。</p>
+</div>
+
+<div class="box">
+<h2>七、资料整理与统计分组</h2>
+
+<h3>1. 统计分组</h3>
+<p><b>定义</b>：根据统计研究需要，将总体按照一定标志划分为若干个组成部分的方法。</p>
+<p><b>作用</b>：</p>
+<ul>
+<li>区别事物的不同性质；</li>
+<li>反映和研究总体内部结构；</li>
+<li>反映和研究现象之间的依存关系。</li>
+</ul>
+
+<h3>2. 按品质标志分组</h3>
+<ul>
+<li><b>频数</b>：落在各类别中的数据个数。</li>
+<li><b>频率</b>：某一类别频数占总频数的比值。</li>
+<li><b>百分比</b>：将对比基数作为100计算的比值。</li>
+</ul>
+
+<h3>3. 按数量标志分组</h3>
+<table>
+<tr><th>分组方法</th><th>含义</th><th>适用</th></tr>
+<tr><td>单项式分组</td><td>将一个变量值作为一组</td><td>离散变量、变量值较少</td></tr>
+<tr><td>组距式分组</td><td>按一定组距分组</td><td>连续变量或变量值较多；分等距分组、异距分组</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>八、讲义原题速记（课堂练习答案）</h2>
+<ol>
+<li><b>重点调查中重点单位指的是：</b>D 在总体中具有举足轻重地位的单位。</li>
+<li><b>了解北京市居民家庭收支情况，最适合调查方式：</b>C 抽样调查。</li>
+<li><b>最适合采用重点调查的是：</b>A 了解全国钢铁生产基本情况。</li>
+<li><b>出口企业产品质量检验，调查方式：</b>A 等距抽样。</li>
+<li><b>街头拦截式获得样本数据：</b>非概率抽样中的方便抽样（原题选项不严谨，按正文记方便抽样）。</li>
+<li><b>先按标志分组，再各组随机抽，组成样本：</b>B 分层抽样。</li>
+<li><b>连续生产灯管厂每隔3小时抽10分钟产品质检：</b>A 系统抽样（等距抽样）。</li>
+<li><b>居民消费水平入户调查确定样本户方式：</b>D 多阶段抽样。</li>
+<li><b>适宜采用抽样调查的是（多选）：</b>ACD（鱼苗数量、居民消费、农产品产量；全国耕地面积不选）。</li>
+<li><b>农村居民AIDS调查，调查对象：</b>B 该县所有农村居民。</li>
+<li><b>上述研究调查单位：</b>A 该县农村居民个体。</li>
+<li><b>上述研究较适宜调查组织形式：</b>D 整群抽样调查。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>九、你的错题/易错点清单</h2>
+<ol>
+<li><b>重点单位：</b>不是“有代表性/典型意义”，而是“数量少、比重大、举足轻重”。</li>
+<li><b>最适合重点调查：</b>全国钢铁生产基本情况，不是某校学生学习情况。</li>
+<li><b>街头拦截：</b>方便抽样（非概率抽样），不是整群抽样。</li>
+<li><b>每隔3小时抽10分钟：</b>系统抽样（等距抽样），不是分层抽样。</li>
+<li><b>居民消费入户调查：</b>多阶段抽样。</li>
+<li><b>抽样调查适用多选：</b>ACD，不包括全国耕地面积。</li>
+<li><b>农村AIDS调查组织形式：</b>整群抽样，不是系统抽样。</li>
+<li><b>重点调查不能推断总体；典型调查单位要有代表性。</b></li>
+</ol>
+</div>
+
+<div class="box">
+<h2>十、考前一句话冲刺</h2>
+<p>
+原始资料自己收，次级资料别人整；原始审核完整准确，次级审核适用时效；调查形式记四种：报表全面定期报，普查全面不经常，重点抓大头不能推总体，抽样省快广准分概率非概率；方便街头不能推，系统等距按间隔，分层先分再随机，整群抽群全调查，多阶段层层抽；调查对象是范围，调查单位具体查谁；问卷结构开头甄别主体背景，开放自由封闭标准化；非抽样误差四来源：涵盖计量处理无反应；统计分组分品质、数量，数量分组单项式与组距式。
+</p>
+</div>
+  </div>
+  <div class="pager"><a href="第一章-导论-知识点.html">← 第一章 导论</a><span>后续章节待补</span></div>
+</div>
+</body>
+</html>
