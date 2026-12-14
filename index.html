@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainy · 管理统计学</title>
+<style>
+:root{--ink:#263445;--muted:#667789;--blue:#315f88;--pale:#edf4f8;--line:#dce5eb;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.shell{max-width:1000px;margin:0 auto;background:var(--paper);box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh;padding:0 0 8px}
+.chapnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:26px 40px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+.chapnav .brand{color:var(--muted);margin-right:auto;letter-spacing:1px;font-weight:600}
+.chapnav a{color:var(--blue);text-decoration:none;padding:3px 11px;border:1px solid var(--line);border-radius:99px;white-space:nowrap;cursor:pointer}
+.chapnav a:hover{background:var(--pale)}
+.chapnav a.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.chapnav .rand{border-style:dashed;color:var(--muted)}
+.view{display:none}
+.view.on{display:block}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:6px 40px 30px;font-size:13px}
+.pager a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:7px 14px;background:#fff}
+.pager a:hover{background:var(--pale)}
+.pager span{color:#b7c3cd;border:1px dashed var(--line);border-radius:8px;padding:7px 14px}
+footer{max-width:1000px;margin:0 auto;padding:0 40px 40px;font-size:12px;color:var(--muted);text-align:center}
+footer a{color:var(--blue);text-decoration:none}
+
+/* ===== 第一章 ===== */
+#view-ch1 .dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+#view-ch1 .dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+#view-ch1 .dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+#view-ch1 .dsp h3{color:#333;margin-top:22px;font-size:16px}
+#view-ch1 .dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+#view-ch1 .dsp .key{color:#c00000;font-weight:bold}
+#view-ch1 .dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+#view-ch1 .dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+#view-ch1 .dsp .right{background:#e8f5e9;border-left:4px solid #43a047;padding:10px 14px;margin:12px 0;border-radius:6px}
+#view-ch1 .dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+#view-ch1 .dsp th,#view-ch1 .dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left}
+#view-ch1 .dsp th{background:#e3f2fd}
+#view-ch1 .dsp ul{margin:8px 0 8px 20px;padding:0}
+#view-ch1 .dsp ol{margin:8px 0 8px 22px;padding:0}
+#view-ch1 .dsp li{margin:6px 0}
+#view-ch1 .dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+
+@media(max-width:760px){
+  .shell{box-shadow:none}
+  .chapnav{padding:16px 18px 12px}
+  .chapnav .brand{width:100%;margin-bottom:6px}
+  #view-ch1 .dsp{padding:16px 18px 6px;border:0}
+  .pager{padding:0 18px 24px}
+  footer{padding:0 18px 30px}
+  #view-ch1 .dsp table{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="chapnav" id="chapnav">
+    <span class="brand">Rainy · 管理统计学</span>
+  </nav>
+
+  <!-- ================= 第一章 导论 ================= -->
+  <div class="view" id="view-ch1">
+  <div class="dsp">
+    <h1>管理统计学 第一章《导论》复盘</h1>
+    <p class="small">基于讲义原题与课堂练习整理｜选择判断高频考点版</p>
+
+    <div class="box">
+      <h2>一、统计的三种含义</h2>
+      <table>
+        <tr><th>名称</th><th>含义</th><th>关键词</th></tr>
+        <tr><td>统计活动</td><td>为政治、经济、社会、科研等需要，收集、整理、分析、编制数据的一系列活动</td><td>活动、过程</td></tr>
+        <tr><td>统计资料</td><td>统计活动产生的原始或加工整理过的数据资料</td><td>数据、资料、成果</td></tr>
+        <tr><td>统计学</td><td>研究客观现象<span class="key">数量关系</span>及其变化规律的方法论科学</td><td>方法、学科</td></tr>
+      </table>
+      <div class="tip">口诀：<b>活动是过程，资料是数据，统计学是方法。</b> 统计学研究“数量关系”，不是“质量关系”。</div>
+    </div>
+
+    <div class="box">
+      <h2>二、统计研究过程</h2>
+      <p><b>实际问题 → 收集数据 → 整理数据 → 分析数据 → 解释数据</b></p>
+      <div class="tip">口诀：<b>问题 → 收 → 整 → 析 → 释。</b> 顺序不能乱。</div>
+    </div>
+
+    <div class="box">
+      <h2>三、描述统计 vs 推断统计</h2>
+      <table>
+        <tr><th>分类</th><th>核心任务</th><th>关键词</th></tr>
+        <tr><td>描述统计学</td><td>收集、整理、显示、分析数据，描述数据特征，找基本规律</td><td>把手中数据说清楚</td></tr>
+        <tr><td>推断统计学</td><td>用样本信息 + 概率论，对总体数量特征进行估计和检验</td><td>用样本猜总体</td></tr>
+      </table>
+      <div class="tip">概率论（分布理论、大数定律、中心极限定理）是推断统计的理论基础。</div>
+    </div>
+
+    <div class="box">
+      <h2>四、理论统计、应用统计与管理统计</h2>
+      <ul>
+        <li><b>理论统计学</b>：公理、定理、严格证明，研究统计学的数学原理。</li>
+        <li><b>应用统计学</b>：统计方法 + 专业知识，如社会统计、人口统计、生物统计、卫生统计。</li>
+        <li><b>管理统计学</b>：运用统计学理论与方法研究管理和经济问题的<span class="key">应用性学科</span>，定位为“<span class="key">工具</span>”学科，强调“知理论，重应用”，实验+案例+实践三位一体。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>五、总体、个体、样本</h2>
+      <ul>
+        <li><b>总体</b>：数据来源的范围，所研究事物的全体。</li>
+        <li><b>个体（总体单位）</b>：组成总体的个别事物。</li>
+        <li><b>样本</b>：从总体中抽出一部分个体组成的整体。</li>
+      </ul>
+      <p>关系：<b>总体是集合，个体是元素，样本是子集。</b></p>
+      <table>
+        <tr><th>分类</th><th>含义</th></tr>
+        <tr><td>自然总体</td><td>客观存在的具有相同性质的个别事物构成的整体</td></tr>
+        <tr><td>测量总体</td><td>个体某种共同属性的数值的整体</td></tr>
+        <tr><td>有限总体</td><td>个体数量有限</td></tr>
+        <tr><td>无限总体</td><td>个体数量无限</td></tr>
+      </table>
+      <div class="tip">总体和总体单位可随研究目的、范围变化而转换。</div>
+    </div>
+
+    <div class="box">
+      <h2>六、标志、变量、指标（重灾区）</h2>
+      <table>
+        <tr><th>概念</th><th>管谁</th><th>含义</th><th>例子</th></tr>
+        <tr><td>标志</td><td>个体</td><td>反映个体属性或特征的概念/名称</td><td>性别、年龄、民族、成绩</td></tr>
+        <tr><td>指标</td><td>总体</td><td>反映总体或样本特征的概念</td><td>总人数、工资总额、平均工资、及格率</td></tr>
+        <tr><td>变量</td><td>—</td><td>具有不同标志表现的标志</td><td>年龄、工龄、性别</td></tr>
+        <tr><td>变量值</td><td>—</td><td>标志的具体数值表现</td><td>1500元、175cm、18岁</td></tr>
+      </table>
+
+      <h3>1. 品质标志 vs 数量标志</h3>
+      <ul>
+        <li><b>品质标志</b>：反映性质特征，用文字表示，如性别、民族。</li>
+        <li><b>数量标志</b>：反映数量特征，用数值表示，如年龄、工资、成绩。</li>
+      </ul>
+      <div class="wrong"><b>易错：</b>“性别”是品质标志，“男性/女性”是性别这个品质标志的<b>具体表现</b>，不是标志本身；“民族”是品质标志，“汉族”是具体表现。</div>
+
+      <h3>2. 数量指标 vs 质量指标</h3>
+      <ul>
+        <li><b>数量指标</b>：反映总体绝对数量/规模，如总人数、总产值、工资总额。会随总体范围大小而增减。</li>
+        <li><b>质量指标</b>：反映总体内部数量关系或水平，如平均工资、及格率、劳动生产率、平均年龄。一般<span class="key">不</span>随总体范围大小直接增减。</li>
+      </ul>
+      <div class="wrong"><b>易错：</b>劳动生产率是质量指标，不是数量指标；全体职工平均年龄30岁是质量指标，不是数量指标。</div>
+
+      <div class="tip">
+        记忆口诀：<br>
+        <b>个体对应标志，总体对应指标；<br>
+        文字类别是品质，数值多少是数量；<br>
+        名称是标志，具体数是变量值；<br>
+        总量是数量指标，平均/比率是质量指标。</b>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>七、数据测度水平</h2>
+      <table>
+        <tr><th>测度水平</th><th>特征</th><th>运算功能</th><th>例子</th></tr>
+        <tr><td>定类（列名）</td><td>分类</td><td>计数</td><td>性别、民族、第一/二/三产业</td></tr>
+        <tr><td>定序（顺序）</td><td>分类 + 排序</td><td>计数 + 排序</td><td>优/良/中/及格/不及格</td></tr>
+        <tr><td>定距（间隔）</td><td>分类 + 排序 + 有基本测量单位</td><td>计数 + 排序 + 加减</td><td>温度（0℃不是“没有温度”）</td></tr>
+        <tr><td>定比（比率）</td><td>分类 + 排序 + 测量单位 + 绝对零点</td><td>计数 + 排序 + 加减 + 乘除</td><td>工资、身高、体重</td></tr>
+      </table>
+      <div class="wrong"><b>易错：</b>第一、二、三产业是<b>列名水准</b>，不是顺序水准；“第一第二第三”只是类别代号，不代表等级高低。</div>
+    </div>
+
+    <div class="box">
+      <h2>八、数据分类</h2>
+      <ul>
+        <li><b>离散型数据</b>：只能取整数值，如人数、学校数、企业数。</li>
+        <li><b>连续型数据</b>：可在实数轴上连续变动，如年龄、身高、体重、温度。</li>
+        <li><b>截面数据（横贯数据）</b>：同一时间、不同个体的数据，静态。</li>
+        <li><b>时间序列数据（纵贯数据）</b>：同一对象在不同时间的数据，动态。</li>
+        <li><b>面板数据</b>：同一批个体在多个时间点的数据。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>九、常用统计软件</h2>
+      <table>
+        <tr><th>软件</th><th>定位/特点</th></tr>
+        <tr><td>Excel</td><td>表格软件，简单统计计算和画图，深入分析需宏或其他软件</td></tr>
+        <tr><td>SPSS</td><td>容易操作、输出漂亮、功能齐全，本课程主要应用软件</td></tr>
+        <tr><td>SAS</td><td>功能非常齐全，价格贵，需训练，可编程</td></tr>
+        <tr><td>Eviews</td><td>回归分析和时间序列、预测，基本数据对象是时间序列</td></tr>
+        <tr><td>AMOS</td><td>结构方程模型、路径分析，贝叶斯和自抽样特色</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>十、错题/易错点清单</h2>
+      <ol>
+        <li><b>研究某市全体学生学习情况，总体单位是：</b>每一个学生（C），不是全体学生的学习情况。</li>
+        <li><b>研究某市全部工业企业产品生产情况，统计总体是：</b>该市工业企业的全部产品（D），不是每一个产品。</li>
+        <li><b>一个统计总体：</b>可以有多个指标（C）。</li>
+        <li><b>总体单位：</b>可以有多个标志（D）。</li>
+        <li><b>某工人月工资1500元，工资是：</b>数量标志（C）；<b>1500元是：</b>变量值（D）。</li>
+        <li><b>全国人口普查中：</b>人的年龄是变量（B）；“男性”是标志表现，不是品质标志。</li>
+        <li><b>属于品质标志的是：</b>民族（D）；“民族为汉族”是表现，不是标志。</li>
+        <li><b>数量指标反映：</b>总体的绝对数量（A）。</li>
+        <li><b>全体职工平均年龄30岁：</b>质量指标（D）。</li>
+        <li><b>劳动生产率：</b>质量指标，不是数量指标。</li>
+        <li><b>第一、二、三产业：</b>列名水准（A），不是顺序水准。</li>
+        <li><b>温度12℃：</b>间隔水准（C），因为0℃不是“没有温度”。</li>
+        <li><b>月工资5000元：</b>比率水准（D），有绝对零点，能算倍数。</li>
+        <li><b>截面数据：</b>相同或近似相同时间点收集的数据（对）。</li>
+        <li><b>时间序列数据：</b>不同时间上收集的数据（对）。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h2>十一、考前一句话冲刺</h2>
+      <p>
+        统计有三种含义；过程是“收整析释”；描述统计说清数据，推断统计用样本猜总体；总体对应指标，个体对应标志；品质标志用文字，数量标志用数值；总量是数量指标，平均比率是质量指标；测度水平从低到高：列名、顺序、间隔、比率；数据分离散连续、截面时序面板；软件记住SPSS本课程主打，AMOS搞结构方程，Eviews搞时序回归。
+      </p>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Rainy · 管理统计学复习笔记 ｜ 单文件站点 · 章节地址 <code>#ch1</code> … <code>#ch8</code> ｜ <a href="https://github.com/rainyland/management-statistics-notes" target="_blank" rel="noopener">源码仓库</a></p>
+</footer>
+
+<script>
+/* 新增章节：本数组加一行，再补一个 id 为 view-chN 的章节容器即可 */
+var CHAPTERS = [
+  {id:'ch1', label:'第一章 导论'}
+];
+
+(function buildNav(){
+  var nav = document.getElementById('chapnav');
+  CHAPTERS.forEach(function(c){
+    var a = document.createElement('a');
+    a.setAttribute('data-view', c.id);
+    a.textContent = c.label;
+    nav.appendChild(a);
+  });
+  if (CHAPTERS.length > 1){
+    var r = document.createElement('a');
+    r.className = 'rand';
+    r.textContent = '🎲 随机一章';
+    r.href = 'javascript:void(0)';
+    r.addEventListener('click', function(){
+      var cur = (location.hash || '').replace('#','');
+      var pool = CHAPTERS.filter(function(c){ return c.id !== cur; });
+      var pick = pool[Math.floor(Math.random() * pool.length)] || CHAPTERS[0];
+      location.hash = pick.id;
+    });
+    nav.appendChild(r);
+  }
+})();
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){
+    v.classList.toggle('on', v.id === 'view-' + id);
+  });
+  document.querySelectorAll('.chapnav a[data-view]').forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('data-view') === id);
+  });
+  buildPager(id);
+}
+
+function buildPager(id){
+  var view = document.getElementById('view-' + id);
+  if (!view) return;
+  var old = view.querySelector('.pager');
+  if (old) old.remove();
+  var idx = CHAPTERS.map(function(c){ return c.id; }).indexOf(id);
+  if (idx < 0) return;
+  var prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
+  var box = document.createElement('div');
+  box.className = 'pager';
+  box.innerHTML =
+    (prev ? '<a href="#' + prev.id + '">← ' + prev.label + '</a>' : '<span>已是第一章</span>') +
+    (next ? '<a href="#' + next.id + '">' + next.label + ' →</a>' : '<span>后续章节待补</span>');
+  view.appendChild(box);
+}
+
+function route(){
+  var h = (location.hash || '').replace('#','');
+  var ids = CHAPTERS.map(function(c){ return c.id; });
+  if (ids.indexOf(h) < 0) h = ids[0];
+  showView(h);
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('DOMContentLoaded', route);
+window.addEventListener('hashchange', route);
+</script>
+</body>
+</html>
