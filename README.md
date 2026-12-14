@@ -11,23 +11,30 @@
 | 章节 | 地址 | 独立页 |
 | --- | --- | --- |
 | 第一章 导论 | [`#ch1`](https://rainyland.github.io/management-statistics-notes/#ch1) | [第一章-导论-知识点.html](chapters/第一章-导论-知识点.html) |
+| 第二章 数据搜集与整理 | [`#ch2`](https://rainyland.github.io/management-statistics-notes/#ch2) | [第二章-数据搜集与整理-知识点.html](chapters/第二章-数据搜集与整理-知识点.html) |
 
-顶部胶囊导航点一下就切章；两章以上时右上角出现「🎲 随机一章」。
+顶部胶囊导航点一下就切章；右上角「🎲 随机一章」在两章以上时出现。
 
 ## 文件结构
 
 ```
-index.html                        全部章节合并页（唯一内容源，hash 路由）
-chapters/第一章-导论-知识点.html    第一章独立页（由脚本生成）
-tools/build_chapters.py           从 index.html 抽章节生成独立页
+index.html                           全部章节合并页（唯一内容源，hash 路由）
+chapters/第一章-导论-知识点.html        各章独立页（由脚本生成，勿手改）
+chapters/第二章-数据搜集与整理-知识点.html
+tools/add_chapter.py                 把一章整页 HTML 并进 index.html
+tools/build_chapters.py              从 index.html 抽各章生成独立页
+tools/deploy.py                      Contents API 推送（本机 git push 会被重置）
 ```
 
 ## 加新章节
 
-1. 在 `index.html` 里复制一个 `<div class="view" id="view-ch2">…</div>` 区块，写本章内容。
-2. 同文件底部 `CHAPTERS` 数组加一行 `{id:'ch2', label:'第二章 …'}`。
-3. `tools/build_chapters.py` 的 `CHAPTERS` 里补一条（文件名、标题、上/下一章）。
-4. `python tools/build_chapters.py` 生成独立页，提交推送即可。
+```bash
+python tools/add_chapter.py 新章节.html ch3 "第三章 抽样分布"
+python tools/build_chapters.py      # 重新生成全部章节独立页
+python tools/deploy.py index.html README.md chapters/第三章-抽样分布-知识点.html
+```
+
+`add_chapter.py` 会自动补 `#view-ch3` 区块与 `CHAPTERS` 数组；章节导航、上一章/下一章、随机一章都跟着数组走，不需要再改别处。
 
 > 本地打开 `index.html` 也能用，hash 路由不依赖服务器。
 
