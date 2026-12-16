@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | 第一章 导论 | [`#ch1`](https://rainyland.github.io/management-statistics-notes/#ch1) | [第一章-导论-知识点.html](chapters/第一章-导论-知识点.html) |
 | 第二章 数据搜集与整理 | [`#ch2`](https://rainyland.github.io/management-statistics-notes/#ch2) | [第二章-数据搜集与整理-知识点.html](chapters/第二章-数据搜集与整理-知识点.html) |
+| 第三章 概括性描述 | [`#ch3`](https://rainyland.github.io/management-statistics-notes/#ch3) | [第三章-概括性描述-知识点.html](chapters/第三章-概括性描述-知识点.html) |
 
 顶部胶囊导航点一下就切章；右上角「🎲 随机一章」在两章以上时出现。
 
@@ -21,6 +22,7 @@
 index.html                           全部章节合并页（唯一内容源，hash 路由）
 chapters/第一章-导论-知识点.html        各章独立页（由脚本生成，勿手改）
 chapters/第二章-数据搜集与整理-知识点.html
+chapters/第三章-概括性描述-知识点.html
 tools/add_chapter.py                 把一章整页 HTML 并进 index.html
 tools/build_chapters.py              从 index.html 抽各章生成独立页
 tools/deploy.py                      Contents API 推送（本机 git push 会被重置）
