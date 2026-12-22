@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五章 参数估计 · 管理统计学</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+/* ===== 第一章 ===== */
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .right{background:#e8f5e9;border-left:4px solid #43a047;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+.dsp{padding:16px 18px 6px;border:0}
+.dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch5">← 管理统计学总目录</a></div>
+<div class="dsp">
+<h1>管理统计学 第五章《参数估计》复盘</h1>
+<p class="small">基于讲义原题与课堂练习整理｜选择判断高频考点版</p>
+
+<div class="box">
+<h2>一、参数估计基本概念</h2>
+<table>
+<tr><th>概念</th><th>含义</th><th>关键词</th></tr>
+<tr><td>参数</td><td>描述总体特征的量，如 μ、σ、π</td><td>总体特征，通常未知</td></tr>
+<tr><td>统计量</td><td>由样本数据计算出的量，不含未知参数</td><td>样本函数</td></tr>
+<tr><td>估计量</td><td>用于估计总体参数的统计量</td><td>随机变量</td></tr>
+<tr><td>估计值</td><td>某次抽样算出的具体数值</td><td>具体数</td></tr>
+</table>
+
+<div class="tip">
+<b>参数 vs 统计量：</b>参数管总体、通常未知；统计量管样本、能算出来。<br>
+<b>估计量 vs 估计值：</b>估计量是方法/随机变量；估计值是某次算出的具体数。
+</div>
+</div>
+
+<div class="box">
+<h2>二、点估计与区间估计</h2>
+<table>
+<tr><th>类型</th><th>含义</th><th>特点</th></tr>
+<tr><td>点估计</td><td>用样本统计量的某一具体数值直接作为总体参数估计值</td><td>给一个数；简单，但不知道误差大小</td></tr>
+<tr><td>区间估计</td><td>给出参数估计的一个区间范围，并说明把握程度</td><td>给范围＋置信度</td></tr>
+</table>
+
+<div class="tip">
+<b>置信度：</b>表达区间估计的<b>可靠性</b>。<br>
+置信度越大 → 置信区间越宽 → 精度越低。<br>
+想又窄又有把握 → 增加样本容量。
+</div>
+
+<div class="wrong">
+<b>易错：</b>不是“参数有95%概率落在区间内”，而是“随机区间有95%概率包含参数”。参数固定，区间随机。
+</div>
+</div>
+
+<div class="box">
+<h2>三、优良估计量的评价标准</h2>
+<ul>
+<li><b>无偏性</b>：估计量所有可能估计值的平均结果等于参数真值。</li>
+<li><b>有效性</b>：两个无偏估计量中，方差更小的更有效。</li>
+<li><b>一致性</b>：样本容量增大时，估计值不断趋近总体参数。</li>
+</ul>
+<div class="tip">口诀：<b>无偏看不偏，有效看谁稳，一致看样本大了靠不靠拢。</b></div>
+</div>
+
+<div class="box">
+<h2>四、区间估计核心公式</h2>
+
+<h3>1. 一个总体均值</h3>
+<table>
+<tr><th>条件</th><th>使用分布</th><th>置信区间</th></tr>
+<tr><td>大样本，σ已知</td><td>z分布</td><td>\(\bar{x}\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\)</td></tr>
+<tr><td>大样本，σ未知</td><td>z近似</td><td>\(\bar{x}\pm z_{\alpha/2}\frac{s}{\sqrt n}\)</td></tr>
+<tr><td>小样本，正态总体，σ已知</td><td>z分布</td><td>\(\bar{x}\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\)</td></tr>
+<tr><td>小样本，正态总体，σ未知</td><td>t分布</td><td>\(\bar{x}\pm t_{\alpha/2}(n-1)\frac{s}{\sqrt n}\)</td></tr>
+</table>
+
+<div class="tip">
+<b>记牢：</b>估均值，σ已知用 z；σ未知用 t；大样本时 t 近似 z。<br>
+卡方分布是估<b>方差</b>的，不是估均值的。
+</div>
+
+<h3>2. 一个总体方差</h3>
+<p>正态总体，\(\mu\)未知时：</p>
+<p>\[
+\left(\frac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)},\frac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\right)
+\]</p>
+
+<h3>3. 两个总体均值之差</h3>
+<ul>
+<li>方差已知：用 z 分布；</li>
+<li>方差未知但相等：用 t 分布，合并方差 \(S_p\)；</li>
+<li>方差未知且不等：大样本近似 z。</li>
+</ul>
+
+<h3>4. 两总体方差之比</h3>
+<p>用 F 分布，注意：</p>
+<p>\[
+F_{1-\alpha/2}(m,n)=\frac{1}{F_{\alpha/2}(n,m)}
+\]</p>
+</div>
+
+<div class="box">
+<h2>五、样本容量的确定</h2>
+<ul>
+<li>总体方差越大，需要样本量越大；</li>
+<li>容许误差越大，需要样本量越小；</li>
+<li>置信度越高，需要样本量越大；</li>
+<li>重复抽样比不重复抽样需要样本量更大；</li>
+<li>类型抽样通常比简单随机抽样需要样本量小。</li>
+</ul>
+
+<div class="tip">
+重复抽样：\(n=\frac{z_{\alpha/2}^2\sigma^2}{\Delta^2}\)<br>
+不重复抽样：\(n=\frac{Nz_{\alpha/2}^2\sigma^2}{N\Delta^2+z_{\alpha/2}^2\sigma^2}\)
+</div>
+</div>
+
+<div class="box">
+<h2>六、讲义原题速记（选择判断答案）</h2>
+
+<h3>判断题</h3>
+<ol>
+<li>统计量不能含有任何总体参数 → <b>错</b>（不能含未知参数，不是任何参数）。</li>
+<li>参数是对总体的一种数量描述，它的值是已知的 → <b>错</b>（通常未知）。</li>
+<li>给定置信度，参数置信区间是唯一的 → <b>错</b>（样本变区间变）。</li>
+<li>方差未知正态总体，同样本量抽n次，区间宽度必然相等 → <b>错</b>（s不同，宽度不同）。</li>
+<li>样本容量多少与可靠程度成正比 → <b>对</b>。</li>
+<li>增大样本容量可以缩短置信区间长度 → <b>对</b>。</li>
+<li>正态总体方差未知时，估计均值采用卡方检验 → <b>错</b>（用t）。</li>
+</ol>
+
+<h3>单项选择题</h3>
+<ol>
+<li>参数估计说法正确 → <b>B 样本含量越大，参数估计准确的可能性越大</b>。</li>
+<li>置信水平一定时，置信区间宽度 → <b>A 随样本量增大而减小</b>。</li>
+<li>总体方差越大，所需样本量 → <b>B 越大</b>。</li>
+<li>方差已知小样本总体均值区间 → <b>C \(\bar{x}\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\)</b>。</li>
+<li>区间估计含义 → <b>D 随机区间包含θ的概率为1−α</b>。</li>
+<li>不能采用的样本函数 → <b>D \(\bar{X}_n-X_1\)</b>。</li>
+<li>95%置信区间比90% → <b>A 要宽</b>。</li>
+<li>置信度表达区间估计 → <b>D 可靠性</b>。</li>
+<li>估计量含义 → <b>A 用来估计总体参数的统计量的名称</b>。</li>
+<li>用 \(z=\frac{\bar{x}-\mu}{s/\sqrt n}\) 估均值的条件 → <b>D 大样本</b>。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>七、你的错题/易错点清单</h2>
+<ol>
+<li><b>置信度越大，区间越宽</b>，不是越窄；置信度表达可靠性。</li>
+<li><b>估计量是随机变量</b>，不是固定数；无偏估计量才期望等于θ。</li>
+<li><b>参数值通常未知</b>，不是已知。</li>
+<li><b>统计量不能含未知参数</b>，不是不能含任何总体参数。</li>
+<li><b>置信区间不唯一</b>，样本变区间变。</li>
+<li><b>方差未知时区间宽度受样本标准差s影响</b>，同样本量抽多次宽度不一定相等。</li>
+<li><b>正态总体方差未知估均值用t分布</b>，不是卡方。</li>
+<li><b>区间估计正确解释：随机区间包含参数的概率为1−α</b>，不是参数落入区间的概率。</li>
+<li><b>用 \(z=\frac{\bar{x}-\mu}{s/\sqrt n}\) 的条件是大样本</b>，不是方差已知。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>八、考前一句话冲刺</h2>
+<p>
+参数管总体通常未知，统计量管样本不含未知参数；估计量是随机变量，估计值是具体数；点估计给一个数，区间估计给范围加置信度；置信度越大区间越宽，想又窄又有把握就加样本量；估均值σ已知用z、σ未知用t，估方差用卡方；样本量受总体方差、允许误差、置信度、抽样方法影响；无偏看不偏，有效看谁稳，一致看样本大了靠不靠拢。
+</p>
+</div>
+  </div>
+  <div class="pager"><a href="第四章-统计推断理论基础-知识点.html">← 第四章 统计推断理论基础</a><span>后续章节待补</span></div>
+</div>
+</body>
+</html>
