@@ -30,7 +30,6 @@ chapters/第三章-概括性描述-知识点.html
 chapters/第四章-统计推断理论基础-知识点.html
 chapters/第五章-参数估计-知识点.html
 chapters/第六章-假设检验-知识点.html
-chapters/第七章-方差分析-知识点.html
 tools/add_chapter.py                 把一章整页 HTML 并进 index.html
 tools/build_chapters.py              从 index.html 抽各章生成独立页
 tools/deploy.py                      Contents API 推送（本机 git push 会被重置）
