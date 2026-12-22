@@ -6,7 +6,7 @@
 
 ## 章节地址（改地址栏即可切换）
 
-每章都有独立 hash 地址，直接在地址栏把 `#ch1` 换成 `#ch2`、`#ch3`、`#ch4`、`#ch5`、`#ch6` … 就能跳转，刷新、分享都不丢章节。
+每章都有独立 hash 地址，直接在地址栏把 `#ch1` 换成 `#ch2`、`#ch3`、`#ch4`、`#ch5`、`#ch6`、`#ch7` … 就能跳转，刷新、分享都不丢章节。
 
 | 章节 | 地址 | 独立页 |
 | --- | --- | --- |
@@ -16,6 +16,7 @@
 | 第四章 统计推断理论基础 | [`#ch4`](https://rainyland.github.io/management-statistics-notes/#ch4) | [第四章-统计推断理论基础-知识点.html](chapters/第四章-统计推断理论基础-知识点.html) |
 | 第五章 参数估计 | [`#ch5`](https://rainyland.github.io/management-statistics-notes/#ch5) | [第五章-参数估计-知识点.html](chapters/第五章-参数估计-知识点.html) |
 | 第六章 假设检验 | [`#ch6`](https://rainyland.github.io/management-statistics-notes/#ch6) | [第六章-假设检验-知识点.html](chapters/第六章-假设检验-知识点.html) |
+| 第七章 方差分析 | [`#ch7`](https://rainyland.github.io/management-statistics-notes/#ch7) | [第七章-方差分析-知识点.html](chapters/第七章-方差分析-知识点.html) |
 
 顶部胶囊导航点一下就切章；右上角「🎲 随机一章」在两章以上时出现。
 
@@ -29,6 +30,7 @@ chapters/第三章-概括性描述-知识点.html
 chapters/第四章-统计推断理论基础-知识点.html
 chapters/第五章-参数估计-知识点.html
 chapters/第六章-假设检验-知识点.html
+chapters/第七章-方差分析-知识点.html
 tools/add_chapter.py                 把一章整页 HTML 并进 index.html
 tools/build_chapters.py              从 index.html 抽各章生成独立页
 tools/deploy.py                      Contents API 推送（本机 git push 会被重置）
@@ -37,12 +39,12 @@ tools/deploy.py                      Contents API 推送（本机 git push 会�
 ## 加新章节
 
 ```bash
-python tools/add_chapter.py 新章节.html ch7 "第七章 方差分析"
+python tools/add_chapter.py 新章节.html ch8 "第八章 相关与回归分析"
 python tools/build_chapters.py      # 重新生成全部章节独立页
-python tools/deploy.py index.html README.md chapters/第六章-假设检验-知识点.html chapters/第七章-方差分析-知识点.html
+python tools/deploy.py index.html README.md chapters/第七章-方差分析-知识点.html chapters/第八章-相关与回归分析-知识点.html
 ```
 
-`add_chapter.py` 会自动补 `#view-ch7` 区块与 `CHAPTERS` 数组；章节导航、上一章/下一章、随机一章都跟着数组走，不需要再改别处。
+`add_chapter.py` 会自动补 `#view-ch8` 区块与 `CHAPTERS` 数组；章节导航、上一章/下一章、随机一章都跟着数组走，不需要再改别处。
 
 > `build_chapters.py` 会重写全部独立页，但只有「上一章的下一页链接」会变，所以推送时把上一章那页一并带上即可。
 
