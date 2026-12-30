@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理统计学 · 一张图串完</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#5b6675; --line:#d8dee7; --bg:#f7f8fa;
+    --c1:#2563eb; --c2:#0d9488; --c3:#c2410c; --c4:#7c3aed; --c5:#be123c; --c6:#0369a1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:26px 18px 64px}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0ea5e9);color:#fff;
+    border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(37,99,235,.22)}
+  header h1{margin:0 0 6px;font-size:23px;letter-spacing:.5px}
+  header p{margin:4px 0;font-size:13.5px;opacity:.94}
+  .score{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .score span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    border-radius:20px;padding:4px 11px;font-size:12.5px;white-space:nowrap}
+  .legend{margin:14px 0 4px;font-size:12.5px;color:var(--sub)}
+  .legend b{color:#334155}
+  .lane{position:relative;margin-top:18px;padding-left:34px}
+  .lane:before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:3px;
+    background:linear-gradient(#c7d2fe,#a7f3d0,#fed7aa,#e9d5ff,#fecdd3);border-radius:3px}
+  .node{position:relative;margin:0 0 16px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px 12px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .node:before{content:"";position:absolute;left:-27px;top:20px;width:13px;height:13px;
+    border-radius:50%;background:#fff;border:3px solid var(--c1)}
+  .node h2{margin:0 0 2px;font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .node h2 i{font-style:normal;font-size:12px;color:#fff;background:var(--c1);
+    border-radius:6px;padding:1px 8px;font-weight:400}
+  .node .ask{font-size:12px;color:#94a3b8;margin-bottom:8px}
+  .node ul{margin:6px 0 0;padding-left:18px}
+  .node li{margin:3px 0}
+  .node li b{color:#0f172a}
+  .tag{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:4px;
+    background:#eef2ff;color:#3730a3;border:1px solid #e0e7ff;white-space:nowrap}
+  .tag.c{background:#ecfdf5;color:#047857;border-color:#d1fae5}
+  .tag.j{background:#fff7ed;color:#b45309;border-color:#fed7aa}
+  .tag.s{background:#f5f3ff;color:#6d28d9;border-color:#ede9fe}
+  .tag.y{background:#fef2f2;color:#be123c;border-color:#fecaca}
+  .n2:before{border-color:var(--c2)} .n2 h2 i{background:var(--c2)}
+  .n3:before{border-color:var(--c3)} .n3 h2 i{background:var(--c3)}
+  .n4:before{border-color:var(--c4)} .n4 h2 i{background:var(--c4)}
+  .n5:before{border-color:var(--c5)} .n5 h2 i{background:var(--c5)}
+  .n6:before{border-color:var(--c6)} .n6 h2 i{background:var(--c6)}
+  .n7:before{border-color:#0891b2} .n7 h2 i{background:#0891b2}
+  .n8:before{border-color:#4338ca} .n8 h2 i{background:#4338ca}
+  .key{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:18px 20px;margin-top:22px}
+  .key h2{margin:0 0 10px;font-size:17px;color:#fff}
+  .key .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .key .box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:10px;padding:10px 12px}
+  .key .box h3{margin:0 0 6px;font-size:13.5px;color:#93c5fd;font-weight:600}
+  .key .box p{margin:3px 0;font-size:13px;color:#e2e8f0}
+  .key code{font-family:inherit;background:rgba(255,255,255,.12);border-radius:4px;padding:0 4px}
+  footer{margin-top:18px;text-align:center;color:#94a3b8;font-size:12.5px}
+  @media print{
+    body{background:#fff;font-size:12px}
+    header{box-shadow:none;background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .key{background:#111827 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .node{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>管理统计学 · 一张图串完</h1>
+  <p>从导论到回归，按“概念 → 公式 → 考在哪一题”三段串一遍。公式全部写成纯文字，不会乱码。</p>
+  <div class="score">
+    <span>一、选择 20×1＝20</span>
+    <span>二、判断 20×1＝20</span>
+    <span>三、计算 3 小题＝20</span>
+    <span>四、简答 3 小题＝20</span>
+    <span>五、应用 4 小问＝20</span>
+    <span>合计 100</span>
+  </div>
+</header>
+
+<div class="legend">
+  <b>看标签就知道考在哪：</b>
+  <span class="tag">选择</span>
+  <span class="tag c">判断</span>
+  <span class="tag j">计算</span>
+  <span class="tag s">简答</span>
+  <span class="tag y">应用</span>
+</div>
+
+<div class="lane">
+
+  <!-- 1 -->
+  <div class="node n1">
+    <h2><i>01</i>导论：统计学到底干什么</h2>
+    <div class="ask">只考概念辨析，选择题里那种“哪个是描述统计”</div>
+    <ul>
+      <li><b>描述统计</b>：把数据整理、画图、算指标，反映现状；<b>推断统计</b>：用样本推断总体，给出误差范围</li>
+      <li>关系：描述是基础，推断是延伸，两者都以数据为对象<span class="tag">选择</span><span class="tag s">简答</span></li>
+      <li><b>参数</b>＝总体的数量特征（未知，要估）；<b>统计量</b>＝由样本算出的量（已知，且不含任何未知参数）<span class="tag c">判断</span></li>
+      <li>总体确定唯一，<b>样本随机不唯一</b>——这是所有推断的前提<span class="tag c">判断</span></li>
+    </ul>
+  </div>
+
+  <!-- 2 -->
+  <div class="node n2">
+    <h2><i>02</i>数据搜集：调查方式与抽样方式</h2>
+    <div class="ask">考“某情况该用哪种调查/抽样”，一句话定生死</div>
+    <ul>
+      <li><b>普查</b>＝无遗漏；<b>重点调查</b>＝少数单位占绝大比重（不能推算总体）；<b>典型调查</b>＝有代表性；<b>抽样调查</b>＝能推算总体</li>
+      <li>概率抽样四法：<b>简单随机</b>（含重复/不重复）、<b>分层</b>（先分组，组内随机）、<b>系统/等距</b>（固定间隔抽一个）、<b>整群</b>（抽群，群内全查）<span class="tag">选择</span></li>
+      <li>判断口诀：抽样看“能不能推算”，重点看“份额集中”，典型看“代表典型”，整群看“抽一批”，等距看“按间隔抽一个”</li>
+      <li><b>抽样误差</b>＝随机性造成的代表性误差；<b>非抽样误差</b>＝登记、测量、无回答等，不是随机的<span class="tag c">判断</span></li>
+      <li>样本量大 ≠ 样本好：抽样框偏差、无回答偏差照样毁掉结论（Literary Digest 案例）</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="node n3">
+    <h2><i>03</i>描述统计：集中趋势 · 离散程度 · 分布形状</h2>
+    <div class="ask">三选一“该用哪种平均数”，是选择题常客</div>
+    <ul>
+      <li><b>算术平均</b>：总量÷单位数；<b>调和平均</b>：已知总量、缺单位数（均价、平均速度、平均成本）；<b>几何平均</b>：比率、倍数、发展速度<span class="tag">选择</span></li>
+      <li><b>中位数</b>：排序取中间，有开口组（“＞20”“100 以上”）或极端值时用它；<b>众数</b>：出现最多的值</li>
+      <li><b>离散程度</b>：极差、平均差、方差/标准差、离散系数（标准差÷均值，用于不同水平之间比稳定性）</li>
+      <li><b>分布形状</b>：偏度（右偏/左偏）、峰度（尖峰/平峰）；用“偏度值与 2 倍标准误”比较判断是否严重偏斜</li>
+      <li>结构效应：各组水平不变，权重从高工资组移向低工资组，总平均就<b>下降</b><span class="tag">选择</span></li>
+      <li>自由度：n 个观测、均值定了之后只剩 <b>n−1</b> 个能自由取值<span class="tag s">简答</span></li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="node n4">
+    <h2><i>04</i>统计推断的地基：三种分布 + 抽样误差</h2>
+    <div class="ask">判断题最爱在这里挖坑</div>
+    <ul>
+      <li><b>总体分布</b>（通常未知，是认识对象）→ <b>样本分布</b>（一次抽样的结果，n 越大越接近总体）→ <b>抽样分布</b>（统计量的分布，中心是 μ、标准差是 σ÷√n）<span class="tag s">简答</span></li>
+      <li>三个误差要分清：<b>抽样误差</b>（随机性代表性误差）、<b>抽样平均误差</b>（统计量的标准差，σ÷√n）、<b>抽样极限误差</b>（＝临界值×平均误差，即允许的最大偏差）<span class="tag s">简答</span></li>
+      <li>极限误差＝t×平均误差 → 两者<b>没有必然大小关系</b>（t 可大于 1、等于 1、小于 1）<span class="tag c">判断</span></li>
+      <li>三大分布的构造链：<b>正态 → 卡方（标准正态平方和）→ t（正态÷√(卡方÷n)）→ F（两个卡方之比）</b><span class="tag c">判断</span></li>
+      <li>中心极限定理：n≥30 时样本均值近似正态；<b>总体本身正态时，任意 n 都正态</b><span class="tag c">判断</span></li>
+      <li>n 很大时 t 分布渐近<b>标准正态</b></li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="node n5">
+    <h2><i>05</i>参数估计：点估计 + 区间估计</h2>
+    <div class="ask">第三题必考一个区间估计，20 分里的 6～7 分</div>
+    <ul>
+      <li><b>点估计</b>：用样本统计量的一个数估参数（x̄ 估 μ、s² 估 σ²、p 估 π）；缺点＝<b>没有可靠程度和误差范围</b><span class="tag s">简答</span></li>
+      <li><b>区间估计</b>：x̄ ± 临界值 ×（s÷√n）；同时给出精确性（长度）与可靠性（1−α），但<b>置信度越高区间越宽</b><span class="tag s">简答</span><span class="tag j">计算</span></li>
+      <li>σ 未知、小样本 → 用 <b>t</b>，自由度 <b>n−1</b>；大样本或 σ 已知 → 用 <b>z</b><span class="tag j">计算</span></li>
+      <li>算区间三步：先算 x̄ → 再算 s²（分母 n−1）→ 最后 均值 ± t×(s÷√n)，分母是 √n 不是 √(n−1)</li>
+      <li>样本容量：n ＝（临界值² × 方差）÷（允许误差²）—— 与置信水平、方差<b>同向</b>，与允许误差的<b>平方反向</b><span class="tag s">简答</span></li>
+      <li>评价标准：无偏性、有效性、一致性</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="node n6">
+    <h2><i>06</i>假设检验：反证 + 小概率</h2>
+    <div class="ask">第三题第二小题常是 t 检验；简答也考思想步骤</div>
+    <ul>
+      <li>思想：先假定 H₀ 成立，若样本结果在 H₀ 下几乎不可能发生（小概率事件），就拒绝 H₀<span class="tag s">简答</span></li>
+      <li>五步：设假设 → 选统计量（定 H₀ 下的分布）→ 定 α 与临界值 → 算统计量 → 判断并下结论</li>
+      <li>两类错误：<b>α 弃真</b>（H₀ 真却拒绝）、<b>β 取伪</b>（H₀ 假却没拒绝）；n 不变时 α 减小，β 增大<span class="tag">选择</span><span class="tag s">简答</span></li>
+      <li>统计量选择四情形：大样本 σ 已知/未知用 z（未知用 s 替代）、小样本正态 σ 已知用 z、<b>小样本正态 σ 未知用 t</b><span class="tag j">计算</span></li>
+      <li>p 值＝H₀ 为真的前提下，出现当前及更极端结果的概率，是拒绝 H₀ 的最小显著性水平；<b>p＜α 拒绝，p≥α 不能拒绝</b><span class="tag s">简答</span></li>
+      <li>措辞红线：<b>“不能拒绝 H₀”≠“接受 H₀”</b>，只能说“没有足够证据表明有差异”<span class="tag c">判断</span></li>
+      <li>与区间估计等价：参数值（或 0）落在置信区间内 → 不能拒绝；落在外面 → 拒绝</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="node n7">
+    <h2><i>07</i>方差分析：把总变异拆两半</h2>
+    <div class="ask">第三题常给一张空表让你填，7 分</div>
+    <ul>
+      <li>核心恒等式：<b>SST ＝ SSA ＋ SSE</b>；组间＝处理因素＋随机，组内＝纯随机<span class="tag j">计算</span><span class="tag s">简答</span></li>
+      <li>自由度：组间 <b>k−1</b>、组内 <b>n−k</b>、总计 <b>n−1</b>（分子管组，分母管误差）<span class="tag c">判断</span><span class="tag j">计算</span></li>
+      <li>均方：MSA＝SSA÷(k−1)、MSE＝SSE÷(n−k)；<b>F＝MSA÷MSE</b>，F 越大越显著</li>
+      <li>假定三条：<b>正态性、方差齐性（Levene 检验 p＞0.05 算齐）、独立性</b><span class="tag s">简答</span></li>
+      <li>结论表述：拒绝 H₀ 只能说“<b>至少有一对均值不等</b>”，别说“全都不等”<span class="tag c">判断</span></li>
+      <li>为什么不用多次 t 检验：比较次数多、第一类错误累积放大、误差估计不稳</li>
+    </ul>
+  </div>
+
+  <!-- 8 -->
+  <div class="node n8">
+    <h2><i>08</i>相关与回归：一条链从 r 走到预测</h2>
+    <div class="ask">第五题四小问基本就是这条链：r → 方程 → F 检验 → R²</div>
+    <ul>
+      <li><b>r</b>：范围 −1～+1，符号表方向、<b>绝对值表强弱</b>；r＝0 只说明无线性关系，可能有非线性关系<span class="tag c">判断</span></li>
+      <li>建方程：<b>b ＝ Lxy ÷ Lxx</b>，<b>a ＝ ȳ − b·x̄</b>，写成 ŷ ＝ a ＋ b·x<span class="tag y">应用</span></li>
+      <li>三个离差和的快算：Lxx＝Σx²−(Σx)²÷n、Lyy＝Σy²−(Σy)²÷n、Lxy＝Σxy−(Σx·Σy)÷n</li>
+      <li><b>R² ＝ SSR ÷ SST ＝ 1 − SSE ÷ SST</b>，表示因变量变异被自变量解释的比例；一元时 <b>R²＝r²</b>，且无方向性<span class="tag s">简答</span><span class="tag y">应用</span></li>
+      <li>F 检验：SSR＝b×Lxy、SSE＝Lyy−SSR、MSR＝SSR÷1、MSE＝SSE÷(n−2)、F＝MSR÷MSE；<b>一元时 F＝t²</b><span class="tag y">应用</span></li>
+      <li>b 与 r <b>必然同号</b>（b＝r×y 的标准差÷x 的标准差）<span class="tag c">判断</span></li>
+      <li>回归要分自变量/因变量，相关不分主次；相关分析是回归的前置判断<span class="tag s">简答</span></li>
+      <li>多重共线性：<b>VIF＞10 或容差＜0.1 即严重</b>；处理＝删次要变量、合并、主成分、岭回归、扩样本<span class="tag s">简答</span><span class="tag y">应用</span></li>
+      <li>回归模型检验四件事：整体 F、系数 t、拟合优度 R²、残差与共线性诊断</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ===== 速记区 ===== -->
+<div class="key">
+  <h2>考场速记 · 六个公式 + 十一个临界值</h2>
+  <div class="grid">
+    <div class="box">
+      <h3>区间估计</h3>
+      <p>区间 ＝ x̄ ± 临界值 ×（s ÷ √n）</p>
+      <p>标准误 ＝ s ÷ √n；允许误差 ＝ 临界值 × 标准误</p>
+    </div>
+    <div class="box">
+      <h3>样本容量</h3>
+      <p>n ＝（临界值² × 方差）÷（允许误差²）</p>
+      <p>误差减半 → 样本量变 4 倍</p>
+    </div>
+    <div class="box">
+      <h3>t 检验</h3>
+      <p>t ＝（x̄ − μ₀）÷（s ÷ √n），自由度 n−1</p>
+      <p>小样本 + σ 未知 + 总体正态才用 t</p>
+    </div>
+    <div class="box">
+      <h3>方差分析</h3>
+      <p>F ＝ MSA ÷ MSE ＝ [SSA÷(k−1)] ÷ [SSE÷(n−k)]</p>
+      <p>SST＝SSA＋SSE；df 总＝n−1</p>
+    </div>
+    <div class="box">
+      <h3>回归系数</h3>
+      <p>b ＝ Lxy ÷ Lxx；a ＝ ȳ − b·x̄</p>
+      <p>Lxy＝Σxy−(Σx·Σy)÷n</p>
+    </div>
+    <div class="box">
+      <h3>拟合与检验</h3>
+      <p>R² ＝ SSR ÷ SST ＝ r²</p>
+      <p>F ＝ MSR ÷ MSE；一元时 F ＝ t²</p>
+    </div>
+    <div class="box">
+      <h3>z 值（大样本）</h3>
+      <p>90% → 1.645　95% → 1.96　99% → 2.58</p>
+      <p>95.45% → 2　99.73% → 3</p>
+    </div>
+    <div class="box">
+      <h3>t 值（小样本）</h3>
+      <p>1.753（df15，配 90%）　2.131（df15，配 95%）</p>
+      <p>2.571（df5，配 95%）　2.262（df9，配 95%）</p>
+    </div>
+    <div class="box">
+      <h3>F 值</h3>
+      <p>3.10（分子 3，分母 20）</p>
+      <p>3.885（分子 2，分母 12）　5.32（分子 1，分母 8）</p>
+    </div>
+    <div class="box">
+      <h3>判断门槛</h3>
+      <p>α 常取 0.05；p＜α 拒绝</p>
+      <p>VIF＞10 或容差＜0.1 → 严重共线性</p>
+      <p>方差齐性 Levene 检验 p＞0.05 视为齐</p>
+    </div>
+  </div>
+</div>
+
+<footer>管理统计学 · 考前串联版｜公式均为纯文字，离线打开不会乱码</footer>
+
+</div>
+</body>
+</html>
