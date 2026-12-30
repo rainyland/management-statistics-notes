@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第九章 因子分析 · 管理统计学</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+/* ===== 第一章 ===== */
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .right{background:#e8f5e9;border-left:4px solid #43a047;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+.dsp{padding:16px 18px 6px;border:0}
+.dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch9">← 管理统计学总目录</a></div>
+<div class="dsp">
+<h1>管理统计学 第九章《因子分析》复盘</h1>
+<p class="small">说明：本章讲义练习题只有4道简答题，无选择判断原题；以下按考点与简答标准答法整理</p>
+
+<div class="box">
+<h2>一、因子分析是什么</h2>
+<p><b>因子分析</b>：利用变量间的相关关系，用较少的<span class="key">综合指标（公因子）</span>综合原有变量中的相关信息，且公因子之间彼此不相关、信息不重叠。</p>
+<div class="tip">
+一句话：<b>几十个相关碎变量 → 压缩成几个互不相关的公因子，且尽量少丢信息。</b>
+</div>
+
+<h3>公因子的4个特点</h3>
+<ol>
+<li><b>数量少</b>：远少于原始变量，减少计算工作量；</li>
+<li><b>重新组构</b>：不是简单删变量，而是反映原始变量的绝大部分信息；</li>
+<li><b>公因子间不线性相关</b>：避开多重共线性；</li>
+<li><b>具有命名解释性</b>：可根据其所代表的原始变量起名。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>二、因子分析的类型与用途</h2>
+<table>
+<tr><th>类型</th><th>研究对象</th><th>出发点</th></tr>
+<tr><td>R 型因子分析</td><td>变量之间的相关关系</td><td>变量的相关阵或协方差阵</td></tr>
+<tr><td>Q 型因子分析</td><td>样品之间的相关关系</td><td>样品的相似矩阵</td></tr>
+</table>
+<div class="tip">口诀：<b>R 管变量，Q 管样品。</b></div>
+
+<h3>主要用途</h3>
+<ul>
+<li>寻求基本结构、简化观测系统；</li>
+<li>用于分类（对变量或样品分类）；</li>
+<li>经济管理中三大功能：<b>综合评价、效度（建构效度）检验、求权重</b>。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>三、因子分析模型</h2>
+<p><b>模型：X = A F + ε</b></p>
+<ul>
+<li><b>X</b>：可观测的原始变量向量；</li>
+<li><b>F</b>：不可观测的公共因子向量（对每个 X 分量都有作用）；</li>
+<li><b>ε</b>：特殊因子，只对某一个原始变量起作用，起残差作用；</li>
+<li><b>A</b>：因子载荷矩阵，元素 a_ij 为变量 Xi 在因子 Fj 上的载荷。</li>
+</ul>
+<div class="tip">关键假设：特殊因子互不相关；特殊因子与公共因子不相关；公共因子之间不相关且方差为1；特殊因子方差为对角阵。</div>
+</div>
+
+<div class="box">
+<h2>四、因子分析基本步骤</h2>
+
+<h3>1. 判断是否适合做因子分析</h3>
+<table>
+<tr><th>检验</th><th>规则</th></tr>
+<tr><td>KMO 检验</td><td>取值 0～1，越接近1越适合；>0.9非常适合，>0.7一般，&lt;0.6不太适合，&lt;0.5不适合</td></tr>
+<tr><td>Bartlett 球度检验</td><td>H0：相关阵是单位阵（各变量独立）；p&lt;0.05 拒绝 H0 → 适合做因子分析</td></tr>
+<tr><td>相关系数矩阵</td><td>若大部分相关系数&lt;0.3且未通过检验，则不适合</td></tr>
+<tr><td>反映象相关矩阵</td><td>偏相关系数很小、反映象相关阵部分元素绝对值大 → 可能不适合</td></tr>
+</table>
+<div class="tip">记法：<b>KMO 大、Bartlett 的 p 小 → 适合做因子分析。</b></div>
+
+<h3>2. 提取公因子并确定数目</h3>
+<ul>
+<li>常用方法：<b>主成分分析法</b>（SPSS默认）；还有最大似然法、α因子提取法等。</li>
+<li>确定数目：
+  <ul>
+  <li>特征根大于 1（SPSS默认）；</li>
+  <li>累计方差贡献率达到 85%～90% 以上；</li>
+  <li>结合公因子的实际可解释性。</li>
+  </ul>
+</li>
+</ul>
+
+<h3>3. 因子旋转与命名</h3>
+<ul>
+<li>目的：使载荷系数向 0 或 1 分化，方便命名解释；</li>
+<li>旋转不改变各变量的<b>共同度</b>，只改变信息在因子上的分布；</li>
+<li>常用：<b>方差最大化正交旋转（Varimax）</b>，因子仍正交；斜交旋转（Promax）允许因子相关。</li>
+</ul>
+<div class="tip">命名原则：简明（2~3个词）、抓住高载荷变量的相似性、根据所含变量命名。</div>
+
+<h3>4. 计算因子得分与综合评价</h3>
+<ul>
+<li>把公因子表示为原始变量的线性组合，算出每个样本的因子得分；</li>
+<li>综合评价时按各因子的<b>方差贡献率</b>为权数加权合成综合得分。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>五、本章4道简答题标准答法</h2>
+
+<h3>1. 简述因子分析的基本思想</h3>
+<p>利用各变量间存在的一定相关关系，用较少的综合指标（公因子）分别综合存在于各变量中的相关关系，且综合指标之间彼此不相关、信息不重叠，以较少的因子变量和最小的信息损失来解释变量之间的结构，达到降维、简化分析的目的。</p>
+
+<h3>2. 简述因子分析的功能与用途</h3>
+<p>主要用途：①寻求基本结构，简化观测系统，把复杂变量综合为少数公因子；②用于分类（变量或样品分类）。经济管理领域三大功能：综合评价、效度（建构效度）检验、求权重。</p>
+
+<h3>3. 为什么要对初始因子分析结果进行旋转？</h3>
+<p>初始载荷矩阵中一个变量常在多个因子上都有中等载荷，难以解释和命名；通过因子轴旋转，使载荷系数向 0 或 1 两极分化，让变量在某个因子上的高载荷凸显、其他载荷压低，从而便于给公因子命名和解释；旋转不改变变量的共同度。</p>
+
+<h3>4. 一般根据什么确定主成分的提取数量？</h3>
+<p>①根据特征根：一般提取特征根大于1的因子；②根据累计方差贡献率：一般达到85%~90%以上；③结合公因子的实际可解释性，若有实际意义即使贡献率较小也可保留。实际中常将特征根和累计贡献率结合确定。</p>
+</div>
+
+<div class="box">
+<h2>六、易错点清单</h2>
+<ol>
+<li><b>公因子之间是不线性相关、信息不重叠的</b>，不是高度相关。</li>
+<li><b>R型管变量，Q型管样品。</b></li>
+<li><b>特殊因子只对某一个原始变量起作用</b>，公共因子才对所有变量有作用。</li>
+<li><b>KMO越大越好；Bartlett检验p越小越适合</b>（拒绝独立假设）。</li>
+<li><b>SPSS默认提取特征根大于1的因子</b>，累计贡献率一般85%~90%。</li>
+<li><b>旋转不改变共同度</b>，只改变载荷分布，方便命名。</li>
+<li><b>综合评价权重用方差贡献率</b>，不是随便平均。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>七、考前一句话冲刺</h2>
+<p>
+因子分析降维打包，用少数互不相关公因子代替一堆相关变量；R管变量Q管样品；模型X=AF+ε，特殊因子只管一个变量；先KMO和Bartlett检验适合性，KMO大p小才能做；主成分法提取，特征根大于1、累计贡献率85%以上；旋转让载荷向0/1分化，共同度不变；因子得分再按方差贡献率加权做综合评价；三大功能是综合评价、效度检验、求权重。
+</p>
+</div>
+  </div>
+  <div class="pager"><a href="第八章-相关与回归分析-知识点.html">← 第八章 相关与回归分析</a><span>后续章节待补</span></div>
+</div>
+</body>
+</html>
