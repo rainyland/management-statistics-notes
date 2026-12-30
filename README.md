@@ -6,7 +6,7 @@
 
 ## 章节地址（改地址栏即可切换）
 
-每章都有独立 hash 地址，直接在地址栏把 `#ch1` 换成 `#ch2`、`#ch3`、`#ch4`、`#ch5`、`#ch6`、`#ch7`、`#ch8`、`#ch9` … 就能跳转，刷新、分享都不丢章节。
+每章都有独立 hash 地址，直接在地址栏把 `#ch1` 换成 `#ch2`、`#ch3`、`#ch4`、`#ch5`、`#ch6`、`#ch7`、`#ch8`、`#ch9`、`#ch11` … 就能跳转，刷新、分享都不丢章节。
 
 | 章节 | 地址 | 独立页 |
 | --- | --- | --- |
@@ -19,6 +19,7 @@
 | 第七章 方差分析 | [`#ch7`](https://rainyland.github.io/management-statistics-notes/#ch7) | [第七章-方差分析-知识点.html](chapters/第七章-方差分析-知识点.html) |
 | 第八章 相关与回归分析 | [`#ch8`](https://rainyland.github.io/management-statistics-notes/#ch8) | [第八章-相关与回归分析-知识点.html](chapters/第八章-相关与回归分析-知识点.html) |
 | 第九章 因子分析 | [`#ch9`](https://rainyland.github.io/management-statistics-notes/#ch9) | [第九章-因子分析-知识点.html](chapters/第九章-因子分析-知识点.html) |
+| 第十一章 综合案例——A 企业员工满意度 | [`#ch11`](https://rainyland.github.io/management-statistics-notes/#ch11) | [第十一章-综合案例——A-企业员工满意度-知识点.html](chapters/第十一章-综合案例——A-企业员工满意度-知识点.html) |
 
 顶部胶囊导航点一下就切章；右上角「🎲 随机一章」在两章以上时出现。
 
@@ -35,6 +36,7 @@ chapters/第六章-假设检验-知识点.html
 chapters/第七章-方差分析-知识点.html
 chapters/第八章-相关与回归分析-知识点.html
 chapters/第九章-因子分析-知识点.html
+chapters/第十一章-综合案例——A-企业员工满意度-知识点.html
 tools/add_chapter.py                 把一章整页 HTML 并进 index.html
 tools/build_chapters.py              从 index.html 抽各章生成独立页
 tools/deploy.py                      Contents API 推送（本机 git push 会被重置）
@@ -43,12 +45,14 @@ tools/deploy.py                      Contents API 推送（本机 git push 会�
 ## 加新章节
 
 ```bash
-python tools/add_chapter.py 新章节.html ch10 "第十章 综合案例专题——某4S店售后服务质量分析"
+python tools/add_chapter.py 新章节.html ch12 "第十二章 北京理工大学足球队影响力研究"
 python tools/build_chapters.py      # 重新生成全部章节独立页
-python tools/deploy.py index.html README.md chapters/第九章-因子分析-知识点.html chapters/第十章-某4S店案例-知识点.html
+python tools/deploy.py index.html README.md chapters/第十一章-综合案例——A-企业员工满意度-知识点.html chapters/第十二章-足球队影响力案例-知识点.html
 ```
 
-`add_chapter.py` 会自动补 `#view-ch9` 区块与 `CHAPTERS` 数组；章节导航、上一章/下一章、随机一章都跟着数组走，不需要再改别处。
+`add_chapter.py` 会自动补 `#view-chN` 区块与 `CHAPTERS` 数组；章节导航、上一章/下一章、随机一章都跟着数组走，不需要再改别处。
+
+> 现有章节跳过了第十章（4S 店案例），因为老师划的考试范围是第 3、4、6、7、8、11 章；需要时按上面写法把 `ch10` 插到第九章与第十一章之间即可。
 
 > `build_chapters.py` 会重写全部独立页，但只有「上一章的下一页链接」会变，所以推送时把上一章那页一并带上即可。
 
