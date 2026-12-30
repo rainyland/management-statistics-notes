@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八章 相关与回归分析 · 管理统计学</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#263445;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 8px 34px rgba(28,49,67,.08);min-height:100vh}
+.top{padding:18px 40px;border-bottom:1px solid #dce5eb;font-size:13px}
+.top a{color:#315f88;text-decoration:none}
+.top a:hover{text-decoration:underline}
+/* ===== 第一章 ===== */
+.dsp{max-width:900px;margin:0 auto;padding:24px 40px 10px;color:#222;line-height:1.75;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f9fafb;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.dsp h1{text-align:center;color:#1f4e79;border-bottom:3px solid #1f4e79;padding-bottom:10px;font-size:25px;margin:8px 0 4px}
+.dsp h2{color:#1f4e79;margin:0 0 10px;border-left:5px solid #2e8b57;padding-left:10px;font-size:19px}
+.dsp h3{color:#333;margin-top:22px;font-size:16px}
+.dsp .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.dsp .key{color:#c00000;font-weight:bold}
+.dsp .tip{background:#fff8e1;border-left:4px solid #ffb300;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .wrong{background:#fdecea;border-left:4px solid #e53935;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp .right{background:#e8f5e9;border-left:4px solid #43a047;padding:10px 14px;margin:12px 0;border-radius:6px}
+.dsp table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:14px}
+.dsp th,.dsp td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left}
+.dsp th{background:#e3f2fd}
+.dsp ul{margin:8px 0 8px 20px;padding:0}
+.dsp ol{margin:8px 0 8px 22px;padding:0}
+.dsp li{margin:6px 0}
+.dsp .small{font-size:13px;color:#666;text-align:center;margin-top:0}
+.dsp{padding:16px 18px 6px;border:0}
+.dsp table{font-size:13px}
+.dsp{padding:6px 40px 30px}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:0 40px 36px;font-size:13px}
+.pager a{color:#315f88;text-decoration:none;border:1px solid #dce5eb;border-radius:8px;padding:7px 14px}
+.pager a:hover{background:#edf4f8}
+.pager span{color:#b7c3cd;border:1px dashed #dce5eb;border-radius:8px;padding:7px 14px}
+@media(max-width:760px){.top{padding:14px 18px}.dsp{padding:0 16px 24px}.pager{padding:0 16px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../index.html#ch8">← 管理统计学总目录</a></div>
+<div class="dsp">
+<h1>管理统计学 第八章《相关与回归分析》复盘</h1>
+<p class="small">基于讲义原题与课堂练习整理｜选择判断高频考点版</p>
+
+<div class="box">
+<h2>一、函数关系 vs 相关关系</h2>
+<table>
+<tr><th>类型</th><th>含义</th><th>例子</th></tr>
+<tr><td>函数关系</td><td>确定的依存关系，一一对应</td><td>价格固定时，销售额 = 价格 × 销售量</td></tr>
+<tr><td>相关关系</td><td>非严格的依存关系，一个 x 可能对应几个 y</td><td>身高与体重、收入与消费</td></tr>
+</table>
+
+<div class="tip">
+<b>相关关系分类：</b><br>
+按方向：正相关（同向变）、负相关（反向变）<br>
+按程度：完全相关（即函数关系）、不相关、不完全相关（常说的相关）<br>
+按形态：线性相关、非线性相关
+</div>
+
+<div class="wrong">
+<b>易错：</b>相关不等于因果；统计上的数量联系不能直接证明因果关系。但真有因果关系，必定会通过数量联系表现出来。
+</div>
+</div>
+
+<div class="box">
+<h2>二、相关分析 vs 回归分析</h2>
+<table>
+<tr><th>对比项</th><th>相关分析</th><th>回归分析</th></tr>
+<tr><td>变量地位</td><td>平等，不分自变量因变量</td><td>必须分自变量 x 和因变量 y</td></tr>
+<tr><td>变量性质</td><td>两个都是随机变量</td><td>因变量 y 随机；自变量 x 可随机可非随机</td></tr>
+<tr><td>研究目的</td><td>看关系密切程度和方向</td><td>不仅看影响大小，还能预测和控制</td></tr>
+<tr><td>方程方向</td><td>无方向</td><td>有方向，用 x 推算 y，不能随便反推</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>三、相关系数 r</h2>
+<ul>
+<li>取值范围：−1 ≤ r ≤ +1。</li>
+<li>符号看方向：r &gt; 0 正相关，r &lt; 0 负相关。</li>
+<li>绝对值看强弱：|r| 越接近 1 越强，越接近 0 越弱。</li>
+<li>比较相关性强弱时，只看绝对值，不看正负号。</li>
+<li>r = 0 只说明<span class="key">没有线性相关关系</span>，不代表完全无关（可能有非线性关系）。</li>
+</ul>
+
+<div class="tip">
+经验判断（讲义）：<br>
+|r| ≥ 0.8 高度线性相关；<br>
+0.5 ≤ |r| &lt; 0.8 中度线性相关；<br>
+0.3 ≤ |r| &lt; 0.5 低度线性相关；<br>
+|r| &lt; 0.3 可看作不线性相关。
+</div>
+
+<h3>相关系数的显著性检验</h3>
+<p>原假设 H₀：ρ = 0（总体不线性相关），H₁：ρ ≠ 0</p>
+<p>检验统计量：t = r√(n−2) / √(1−r²)，服从 t(n−2)</p>
+<div class="tip">t 越大、p 越小，越有理由认为总体存在线性相关。</div>
+</div>
+
+<div class="box">
+<h2>四、一元线性回归</h2>
+<h3>1. 模型与方程</h3>
+<ul>
+<li>回归模型：y = β₀ + β₁x + ε</li>
+<li>回归方程：E(y) = β₀ + β₁x</li>
+<li>估计方程：ŷ = β̂₀ + β̂₁x</li>
+</ul>
+
+<h3>2. 参数估计：最小二乘法（OLS）</h3>
+<p>使残差平方和 Σ(yᵢ − ŷᵢ)² 最小来求 β̂₀、β̂₁。</p>
+
+<h3>3. 回归系数的含义</h3>
+<ul>
+<li>斜率 β̂₁：x 每增加 1 个单位，y 平均增加（或减少）β̂₁ 个单位。</li>
+<li>截距 β̂₀：x = 0 时 y 的估计值。</li>
+</ul>
+
+<div class="tip">
+<b>符号关系：</b>一元线性回归里，回归系数 b 和相关系数 r 同号。<br>
+<b>回归方程目的：</b>用自变量推算因变量；同一资料可能拟合 y 依 x 和 x 依 y 两条回归线。<br>
+<b>某点 y ≠ ŷ：</b>正常，回归直线不要求穿过每个点，残差存在很正常。
+</div>
+</div>
+
+<div class="box">
+<h2>五、拟合优度与显著性检验</h2>
+<h3>1. 离差分解</h3>
+<p>SST = SSR + SSE</p>
+<ul>
+<li>SST：总离差平方和</li>
+<li>SSR：回归平方和（可解释）</li>
+<li>SSE：残差平方和（不可解释）</li>
+</ul>
+
+<h3>2. 判定系数 R²</h3>
+<p>R² = SSR / SST = 1 − SSE / SST = r²</p>
+<ul>
+<li>取值范围 0 到 1；越接近 1 拟合越好。</li>
+<li>一元回归中，R² = r²；R² 开根号得 |r|，正负看回归系数 b。</li>
+</ul>
+
+<h3>3. 显著性检验</h3>
+<ul>
+<li><b>F 检验（方程显著性）</b>：F = MSR / MSE ~ F(1, n−2)</li>
+<li><b>t 检验（系数显著性）</b>：t = β̂₁ / se(β̂₁) ~ t(n−2)</li>
+<li>一元回归里两者等价，且 F = t²。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>六、多元线性回归</h2>
+<ul>
+<li>一个因变量 y，多个自变量 x₁, x₂, …, xₚ。</li>
+<li>偏回归系数 βᵢ：<span class="key">假定其他自变量不变</span>，xᵢ 每变动 1 个单位，y 平均变动多少。</li>
+<li>βⱼ = 0 表示该自变量对 y 没有线性影响。</li>
+<li>方程整体检验用 F 检验。</li>
+<li>判定系数 R² 直接反映自变量解释因变量变异的比例；多元时用调整 R²。</li>
+</ul>
+
+<div class="tip">
+<b>变量变换对系数的影响：</b><br>
+某自变量乘以 K（K≠0）：该偏回归系数变为原来的 1/K；<br>
+某自变量加上 K：截距改变，所有偏回归系数不变。
+</div>
+</div>
+
+<div class="box">
+<h2>七、调节效应与非线性回归（了解）</h2>
+<ul>
+<li><b>调节变量</b>：影响 X 与 Y 关系方向和强弱的变量；统计上检验交互项是否显著。</li>
+<li><b>调节效应方程</b>：y = a + bx + cm + c'mx + e，看 c' 是否显著。</li>
+<li><b>非线性回归</b>：可通过变量变换转为线性回归（如取对数、取倒数），再 OLS 估计；不能转化的用非线性最小二乘/极大似然。</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>八、讲义原题速记（选择判断答案）</h2>
+
+<h3>判断题</h3>
+<ol>
+<li>相关关系和函数关系都存在某些确定性的依存关系 → <b>错</b>（只有函数关系确定）。</li>
+<li>直线相关系数等于零，说明两变量毫无关系 → <b>错</b>（只说明无线性相关）。</li>
+<li>相关系数反映两变量相关关系的密切程度和方向 → <b>对</b>。</li>
+<li>A与B相关0.8，A与C相关−0.9，则A与B相关性大于A与C → <b>错</b>（比绝对值，A与C更强）。</li>
+<li>不论一元、多元还是曲线回归，估计参数常用 OLS → <b>对</b>。</li>
+<li>相关回归分析必须以定性分析为前提 → <b>对</b>。</li>
+<li>回归分析要确定自变量因变量，与相关分析不同 → <b>对</b>。</li>
+<li>正相关指两个变量变动方向都是上升 → <b>错</b>（同向变动，不是只能上升）。</li>
+<li>回归系数与相关系数符号可以相同也可以不相同 → <b>错</b>（一元回归同号）。</li>
+<li>进行相关与回归分析时都必须对相关系数和回归系数进行显著性检验 → <b>错</b>。</li>
+</ol>
+
+<h3>单项选择题</h3>
+<ol>
+<li>相关分析与回归分析是否需要确定自变量因变量 → <b>A 前者勿需确定，后者需要确定</b>。</li>
+<li>回归系数为负 → <b>B 表明现象负相关</b>。</li>
+<li>简单相关系数和可决系数关系 → <b>C 数量上有密切联系</b>（R² = r²）。</li>
+<li>符号判断现象关系 → <b>B 正相关还是负相关</b>。</li>
+<li>物价上涨需求量减少 → <b>B 负相关</b>。</li>
+<li>固定成本6000，产量1000总成本30000 → <b>A y = 6000 + 24x</b>。</li>
+<li>Y = 100 + 9X，X每增1单位Y平均增加 → <b>B 9个单位</b>。</li>
+<li>X方差4.5，Y方差4.0，R²=0.5，n=11 → X离均差平方和 <b>45</b>，Y <b>40</b>，R² <b>0.5</b>，r <b>√0.5</b>。</li>
+<li>相关系数取值范围 → <b>B −1 ≤ r ≤ +1</b>。</li>
+<li>相关分析要求两个变量 → <b>A 都是随机的</b>。</li>
+<li>相关分析是研究 → <b>C 变量之间相互关系的密切程度</b>。</li>
+<li>回归直线 b&lt;0，相关系数 → <b>D −1&lt;r&lt;0</b>。</li>
+<li>r=0表明 → <b>D 无直线相关关系</b>。</li>
+<li>相对于一元线性回归正确的是 → <b>A 两变量间必须明确自变量因变量</b>。</li>
+<li>同一资料直线相关和回归 → <b>A 相关系数计算与自变量因变量确定无关</b>。</li>
+<li>确定直线回归方程必须满足 → <b>A 现象间确实存在数量上的相互依存关系</b>。</li>
+<li>拟合直线回归方程目的 → <b>C 用自变量推算因变量</b>。</li>
+<li>相关系数与回归系数比较 → <b>A 回归系数大于零则相关系数大于零</b>。</li>
+<li>促销费用增加销售额增加 → <b>A 正相关</b>。</li>
+<li>属于函数关系 → <b>B 价格固定时销售量与销售额关系</b>。</li>
+</ol>
+
+<h3>课堂练习</h3>
+<ol>
+<li>r=0.5说明 → <b>D X与Y的线性相关程度不高</b>。</li>
+<li>说明回归直线拟合程度的主要统计量 → <b>C 可决（判定）系数</b>。</li>
+<li>F检验主要用来检验 → <b>C 回归方程的显著性</b>。</li>
+<li>R²=0.64，b符号负 → <b>D −0.8</b>。</li>
+<li>Y=14+4X换公斤 → <b>C 两者都改变</b>。</li>
+<li>成本数据每项多K → <b>B 回归系数不变，截距增加K</b>。</li>
+<li>某点 y_k ≠ ŷ_k → <b>B 此现象正常</b>。</li>
+<li>t越大p越小 → <b>C 认为总体具有线性相关的理由越充分</b>。</li>
+<li>多元回归自变量乘K → <b>B 该偏回归系数变为原来的1/K</b>。</li>
+<li>多元回归自变量加K → <b>D 截距改变，所有偏回归系数不变</b>。</li>
+<li>多元回归能直接反映解释因变量变异数量 → <b>C 判定系数</b>。</li>
+<li>多元回归多选 → <b>BCDE</b>。</li>
+<li>因果关系 → <b>C 必定表现为数量间的联系</b>。</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>九、你的错题/易错点清单</h2>
+<ol>
+<li><b>相关≠因果</b>；但真有因果必定表现为数量联系。</li>
+<li><b>r=0只说明无线性相关</b>，不代表完全无关。</li>
+<li><b>比较相关性强弱看绝对值</b>，负号只表示方向。</li>
+<li><b>相关分析不分自变量因变量，两个变量都随机；回归必须定自变量因变量。</b></li>
+<li><b>一元回归 b 与 r 同号；R² 开根号得 |r|，正负看 b。</b></li>
+<li><b>回归系数看“每变1单位平均变多少”，相关系数看方向和强弱，不是斜率。</b></li>
+<li><b>拟合回归方程目的是用自变量推算因变量，不能随便反推。</b></li>
+<li><b>多元回归偏回归系数必须“其他自变量不变”；整体检验用F。</b></li>
+<li><b>多元自变量加K：截距变，系数不变；乘K：系数变1/K。</b></li>
+<li><b>因果关系与数量联系：统计不能直接证明因果，但因果必定表现为数量联系。</b></li>
+</ol>
+</div>
+
+<div class="box">
+<h2>十、考前一句话冲刺</h2>
+<p>
+函数关系确定，相关关系不确定；相关不分自变量因变量、两个都随机，回归必须分角色、因变量随机；相关系数看方向看强弱，比强弱看绝对值，r=0只说明无线性相关；一元回归b与r同号，R²=r²，开根号得|r|；OLS让残差平方和最小；回归用来拿x推y，不能随便反推；F检验方程显著性，t检验系数显著性，一元下F=t²；多元回归看偏回归系数，必须“其他自变量不变”，整体检验用F；相关不等于因果，但因果必表现为数量联系。
+</p>
+</div>
+  </div>
+  <div class="pager"><a href="第七章-方差分析-知识点.html">← 第七章 方差分析</a><span>后续章节待补</span></div>
+</div>
+</body>
+</html>
