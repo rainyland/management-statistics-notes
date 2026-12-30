@@ -1779,6 +1779,12 @@ var CHAPTERS = [
     a.textContent = c.label;
     nav.appendChild(a);
   });
+  var mm = document.createElement('a');
+  mm.href = 'mindmap.html';
+  mm.className = 'rand';
+  mm.textContent = '全书导图 ↗';
+  mm.title = '一张图从导论串到回归';
+  nav.appendChild(mm);
   if (CHAPTERS.length > 1){
     var r = document.createElement('a');
     r.className = 'rand';
